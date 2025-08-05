@@ -1,0 +1,38 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+int main(void)
+{
+    int secretNumber = rand() % 100 + 1;  // pick 1–100
+    int userGuess = 0;
+    int tries = 0;
+
+    printf("Can you guess a number between 1 to 100?\n");
+
+    while (1) {
+        printf("Your guess: ");
+        if (scanf("%d", &userGuess) != 1) {
+            printf("Try again.\n");
+            // clear invalid input up to newline
+            while (getchar() != '\n');
+            continue;
+        }
+
+        tries++;
+
+        if (userGuess < secretNumber) {
+            printf("Too low!\n");
+        }
+        else if (userGuess > secretNumber) {
+            printf("Too high!\n");
+        }
+        else {
+            printf("Congrats!!,You guessed it in %d tries.\n", tries);
+            break;
+        }
+    }
+
+    printf("Thanks for playing!\n");
+    return 0;
+}
